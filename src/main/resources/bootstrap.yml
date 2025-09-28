@@ -1,0 +1,15 @@
+DEFAULT_CONFIG_SERVER_URL: http://192.168.12.57:8889
+DEFAULT_CONFIG_SERVER_USERNAME: social-configserver
+DEFAULT_CONFIG_SERVER_PASSWORD: Afjy23fS4uNZ9G8je0mO
+DEFAULT_CONFIG_SERVER_LABEL: staging
+spring:
+  application:
+    name: social-tiktok-common
+  cloud:
+    config:
+      failFast: true
+      env: default
+      label: ${CONFIG_SERVER_LABEL:${DEFAULT_CONFIG_SERVER_LABEL}}
+      uri: ${CONFIG_SERVER_URL:${DEFAULT_CONFIG_SERVER_URL}}
+      username: ${CONFIG_SERVER_USERNAME:${DEFAULT_CONFIG_SERVER_USERNAME}}
+      password: ${CONFIG_SERVER_PASSWORD:${DEFAULT_CONFIG_SERVER_PASSWORD}}

@@ -1,0 +1,17 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags:
+    - mvn
+  script:
+    - |
+      # check for release nuget
+      version=${CI_COMMIT_TAG#"v"}
+      if [ ! -z $version ]; then
+        mvn clean source:jar deploy --settings $SETTINGS -DbuildNumber.version=$version -Dmaven.install.skip=true
+      fi
+  rules:
+    - if: $CI_COMMIT_TAG != null
+      when: on_success
